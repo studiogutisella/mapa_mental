@@ -1,2 +1,0 @@
-# mapa_mental
-
