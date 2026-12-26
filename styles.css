@@ -1,0 +1,57 @@
+  /* ============ BASE ============ */
+  :root{
+    --bg:#101012; --panel:rgba(23,23,27,.72);
+    --ink:#d8d8dd; --ink-dim:#8b8b94; --accent:#d3a557;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:var(--bg);
+    font-family:'Space Grotesk','Segoe UI',sans-serif;
+    -webkit-user-select:none;user-select:none;}
+  #lienzo{position:fixed;inset:0;display:block;cursor:grab;touch-action:none;}
+
+  /* ============ MARCA / CONTADOR ============ */
+  #brand{position:fixed;top:18px;left:20px;display:flex;gap:11px;align-items:center;pointer-events:none;z-index:5}
+  #brand h1{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#77777f}
+  #brand p{font-size:11px;color:#4c4c55;margin-top:3px;letter-spacing:.03em}
+
+  /* ============ BARRA DE HERRAMIENTAS ============ */
+  #toolbar{position:fixed;right:18px;bottom:18px;display:flex;gap:2px;padding:5px;
+    background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:12px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:5}
+  .tbtn{position:relative;width:36px;height:36px;display:grid;place-items:center;border:none;
+    background:transparent;color:var(--ink-dim);border-radius:8px;cursor:pointer;
+    transition:color .15s,background .15s}
+  .tbtn:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .tbtn:focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+  .tbtn::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;
+    transform:translateX(-50%) translateY(3px);background:#26262c;border:1px solid rgba(255,255,255,.08);
+    color:#c9c9cf;font-size:11px;font-weight:400;padding:4px 9px;border-radius:6px;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+  .tbtn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+  .tsep{width:1px;background:rgba(255,255,255,.08);margin:6px 3px}
+
+  /* ============ AYUDA DE TECLAS ============ */
+  #hints{position:fixed;left:20px;bottom:20px;font-size:11px;color:#52525b;letter-spacing:.02em;z-index:5;pointer-events:none}
+  #hints span{margin-right:16px;white-space:nowrap}
+  #hints b{color:#84848e;font-weight:500}
+
+  /* ============ EDITOR IN-LINE ============ */
+  #editor{position:fixed;display:none;transform:translate(-50%,-50%);z-index:10;
+    background:#1e1e24;border:1px solid var(--accent);border-radius:999px;color:#ececef;
+    font-family:'Space Grotesk',sans-serif;font-weight:500;text-align:center;outline:none;
+    box-shadow:0 10px 34px rgba(0,0,0,.55);min-width:64px}
+  #editor::placeholder{color:#5b5b64;font-weight:400}
+
+  /* ============ TOASTS ============ */
+  #toasts{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);display:flex;
+    flex-direction:column;align-items:center;gap:8px;z-index:20;pointer-events:none}
+  .toast{display:flex;align-items:center;background:var(--panel);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);color:var(--ink);
+    font-size:12.5px;padding:8px 16px;border-radius:999px;
+    animation:tIn .25s cubic-bezier(.2,.9,.3,1.2);transition:opacity .3s,transform .3s}
+  .toast.out{opacity:0;transform:translateY(8px)}
+  .toast .dot{width:6px;height:6px;border-radius:50%;margin-right:9px;flex:none}
+  .dot.ok{background:var(--accent)} .dot.err{background:#d76a6a} .dot.info{background:#7f7f8a}
+  @keyframes tIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  @media (max-width:640px){ #hints{display:none} }
