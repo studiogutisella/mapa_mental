@@ -1,10 +1,6 @@
 import { dom, CFG, state } from './state.js';
 import { easeOutCubic, easeOutBack } from './utils.js';
 
-export function markDirty() {
-  state.dirty = true;
-}
-
 function capsulePath(x, y, w, h, r) {
   const { ctx } = dom;
   ctx.beginPath();

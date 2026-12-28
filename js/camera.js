@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { clamp } from './utils.js';
-import { markDirty } from './render.js';
+import { markDirty } from './storage.js';
 
 export function w2s(x, y) {
   return {
